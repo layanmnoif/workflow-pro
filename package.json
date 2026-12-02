@@ -1,0 +1,49 @@
+{
+  "name": "workflow-pro",
+  "private": true,
+  "version": "1.0.0",
+  "description": "WorkFlow Pro Desktop Application",
+  "author": "WorkFlow Pro Team",
+  "main": "electron.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "dist": "vite build && electron-builder"
+  },
+  "build": {
+    "appId": "com.workflowpro.app",
+    "productName": "WorkFlow Pro",
+    "electronVersion": "29.1.5",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron.js",
+      "preload.js"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "WorkFlow Pro"
+    }
+  },
+  "dependencies": {
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^0.344.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "electron": "29.1.5",
+    "electron-builder": "^26.18.0",
+    "vite": "^5.1.4"
+  }
+}
